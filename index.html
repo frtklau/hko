@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>香島天氣站 · HK Weather Nexus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body class="phase-night cond-cloudy">
+
+<!-- ===== SVG 圖標庫（霓虹風格描述性圖標） ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="ic-sun" viewBox="0 0 100 100">
+    <g class="anim-rays">
+      <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+        <line x1="50" y1="4"  x2="50" y2="16"/><line x1="50" y1="84" x2="50" y2="96"/>
+        <line x1="4"  y1="50" x2="16" y2="50"/><line x1="84" y1="50" x2="96" y2="50"/>
+        <line x1="17" y1="17" x2="26" y2="26"/><line x1="74" y1="74" x2="83" y2="83"/>
+        <line x1="17" y1="83" x2="26" y2="74"/><line x1="74" y1="26" x2="83" y2="17"/>
+      </g>
+    </g>
+    <circle cx="50" cy="50" r="22" fill="currentColor" class="glow-fill"/>
+    <circle cx="50" cy="50" r="22" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/>
+  </symbol>
+
+  <symbol id="ic-moon" viewBox="0 0 100 100">
+    <path d="M62 12 A38 38 0 1 0 88 62 A30 30 0 1 1 62 12 Z" fill="currentColor" class="glow-fill"/>
+    <circle cx="30" cy="24" r="2" fill="currentColor" class="twinkle"/>
+    <circle cx="78" cy="18" r="1.6" fill="currentColor" class="twinkle t2"/>
+    <circle cx="88" cy="34" r="1.4" fill="currentColor" class="twinkle t3"/>
+  </symbol>
+
+  <symbol id="ic-cloud" viewBox="0 0 100 100">
+    <path class="anim-drift" d="M28 68 A16 16 0 0 1 30 36 A20 20 0 0 1 68 34 A15 15 0 0 1 70 68 Z"
+      fill="currentColor" opacity=".85" class="glow-fill"/>
+  </symbol>
+
+  <symbol id="ic-cloud-sun" viewBox="0 0 100 100">
+    <g class="anim-rays" style="transform-origin:34px 32px">
+      <g stroke="currentColor" stroke-width="3.4" stroke-linecap="round">
+        <line x1="34" y1="6" x2="34" y2="15"/><line x1="10" y1="32" x2="19" y2="32"/>
+        <line x1="16" y1="13" x2="23" y2="20"/><line x1="52" y1="13" x2="45" y2="20"/>
+      </g>
+    </g>
+    <circle cx="34" cy="32" r="13" fill="currentColor" class="glow-fill"/>
+    <path class="anim-drift" d="M34 82 A14 14 0 0 1 36 54 A18 18 0 0 1 70 53 A13 13 0 0 1 72 82 Z"
+      fill="currentColor" opacity=".9"/>
+  </symbol>
+
+  <symbol id="ic-rain" viewBox="0 0 100 100">
+    <path d="M28 56 A15 15 0 0 1 30 26 A19 19 0 0 1 66 24 A14 14 0 0 1 68 56 Z"
+      fill="currentColor" opacity=".85" class="glow-fill"/>
+    <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <line class="drop d1" x1="34" y1="66" x2="30" y2="80"/>
+      <line class="drop d2" x1="50" y1="66" x2="46" y2="84"/>
+      <line class="drop d3" x1="66" y1="66" x2="62" y2="80"/>
+    </g>
+  </symbol>
+
+  <symbol id="ic-thunder" viewBox="0 0 100 100">
+    <path d="M28 52 A15 15 0 0 1 30 22 A19 19 0 0 1 66 20 A14 14 0 0 1 68 52 Z"
+      fill="currentColor" opacity=".8" class="glow-fill"/>
+    <path class="anim-flash" d="M54 54 L38 82 L50 82 L44 100 L66 70 L53 70 L62 54 Z"
+      fill="currentColor"/>
+  </symbol>
+
+  <symbol id="ic-fog" viewBox="0 0 100 100">
+    <g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+      <path class="fog f1" d="M18 34 Q34 28 50 34 T 82 34"/>
+      <path class="fog f2" d="M18 52 Q34 46 50 52 T 82 52"/>
+      <path class="fog f3" d="M18 70 Q34 64 50 70 T 82 70"/>
+    </g>
+  </symbol>
+
+  <symbol id="ic-wind" viewBox="0 0 100 100">
+    <g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+      <path class="fog f1" d="M12 36 H58 A10 10 0 1 0 48 26"/>
+      <path class="fog f2" d="M12 56 H74 A10 10 0 1 1 64 66"/>
+      <path class="fog f3" d="M12 76 H44"/>
+    </g>
+  </symbol>
+
+  <symbol id="ic-drop" viewBox="0 0 100 100">
+    <path d="M50 10 C50 10 22 44 22 62 A28 28 0 0 0 78 62 C78 44 50 10 50 10 Z"
+      fill="currentColor" class="glow-fill"/>
+  </symbol>
+
+  <symbol id="ic-gauge" viewBox="0 0 100 100">
+    <path d="M14 66 A36 36 0 1 1 86 66" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <line x1="50" y1="66" x2="68" y2="42" stroke="currentColor" stroke-width="5" stroke-linecap="round" class="anim-needle"/>
+    <circle cx="50" cy="66" r="6" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="ic-eye" viewBox="0 0 100 100">
+    <path d="M8 50 Q50 14 92 50 Q50 86 8 50 Z" fill="none" stroke="currentColor" stroke-width="5"/>
+    <circle cx="50" cy="50" r="14" fill="currentColor" class="glow-fill"/>
+  </symbol>
+
+  <symbol id="ic-uv" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="16" fill="currentColor" class="glow-fill"/>
+    <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <line x1="50" y1="12" x2="50" y2="24"/><line x1="50" y1="76" x2="50" y2="88"/>
+      <line x1="12" y1="50" x2="24" y2="50"/><line x1="76" y1="50" x2="88" y2="50"/>
+      <line x1="24" y1="24" x2="32" y2="32"/><line x1="68" y1="68" x2="76" y2="76"/>
+      <line x1="24" y1="76" x2="32" y2="68"/><line x1="68" y1="32" x2="76" y2="24"/>
+    </g>
+  </symbol>
+
+  <symbol id="ic-alert" viewBox="0 0 100 100">
+    <path d="M50 8 L94 86 H6 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+    <line x1="50" y1="36" x2="50" y2="62" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="50" cy="74" r="4.5" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- ===== 頂部 ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">◈</div>
+      <div>
+        <h1>香島天氣站 <span class="en">HK WEATHER NEXUS</span></h1>
+        <p class="sub">數據源：data.gov.hk · 一閃通數據庫 · 香港天文台</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="clockbox">
+        <div id="clock" class="clock">--:--:--</div>
+        <div id="dateLine" class="dateline">載入中…</div>
+      </div>
+      <button id="refreshBtn" class="btn-refresh" title="重新整理資料">⟳ 重新整理</button>
+      <div id="liveBadge" class="badge badge-demo">示範資料</div>
+    </div>
+  </header>
+
+  <!-- ===== 天氣警告橫幅 ===== -->
+  <div id="alertBar" class="alert-bar" hidden>
+    <svg class="ic alert-ic"><use href="#ic-alert"/></svg>
+    <div>
+      <strong id="alertTitle">天氣警告</strong>
+      <span id="alertText"></span>
+    </div>
+  </div>
+
+  <!-- ===== 特殊天氣提示橫幅 ===== -->
+  <div id="tipsBar" class="tips-bar" hidden>
+    <svg class="ic tips-ic"><use href="#ic-alert"/></svg>
+    <div><strong>特殊天氣提示</strong><span id="tipsText"></span></div>
+  </div>
+
+  <!-- ===== 主畫面 ===== -->
+  <main>
+
+    <!-- 現在天氣（英雄卡） -->
+    <section class="hero glass" id="heroCard">
+      <div class="hero-left">
+        <div class="hero-icon" id="heroIconWrap">
+          <svg class="ic ic-hero"><use id="heroIconUse" href="#ic-cloud"/></svg>
+        </div>
+        <div class="hero-temp">
+          <div class="temp-row">
+            <span id="tempNow" class="temp">--</span><span class="deg">°C</span>
+          </div>
+          <div id="condText" class="cond">正在連接數據庫…</div>
+          <div class="hero-meta">
+            <span id="feelsLike"> feels-like --°C</span> ·
+            <span id="tempRange">今日 --° / --°C</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="loc">◉ 中华人民共和国香港特别行政区 · 天文台</div>
+        <div class="updated" id="updatedLine">更新時間：--</div>
+      </div>
+    </section>
+
+    <!-- 今日天氣預測（天文台本地weather forecast） -->
+    <section class="today-strip glass" id="todayStrip" hidden>
+      <div class="ts-title"><span class="tick"></span><span id="tsPeriod">今日天氣預測</span></div>
+      <p id="tsDesc" class="ts-desc"></p>
+      <p id="tsOutlook" class="ts-outlook"></p>
+    </section>
+
+    <!-- 常用天氣資訊格線 -->
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat glass" data-k="humidity">
+        <svg class="ic stat-ic"><use href="#ic-drop"/></svg>
+        <div class="stat-body">
+          <div class="stat-label">相對濕度</div>
+          <div class="stat-value"><span id="vHumidity">--</span><small>%</small></div>
+          <div class="meter"><i id="mHumidity" style="width:0%"></i></div>
+        </div>
+      </div>
+      <div class="stat glass" data-k="wind">
+        <svg class="ic stat-ic"><use href="#ic-wind"/></svg>
+        <div class="stat-body">
+          <div class="stat-label">風速 · 風向</div>
+          <div class="stat-value"><span id="vWind">--</span><small> km/h</small></div>
+          <div class="stat-sub" id="vWindDir">--</div>
+        </div>
+      </div>
+      <div class="stat glass" data-k="pressure">
+        <svg class="ic stat-ic"><use href="#ic-gauge"/></svg>
+        <div class="stat-body">
+          <div class="stat-label">氣壓</div>
+          <div class="stat-value"><span id="vPressure">--</span><small> hPa</small></div>
+          <div class="stat-sub" id="vPressureTrend">--</div>
+        </div>
+      </div>
+      <div class="stat glass" data-k="visibility">
+        <svg class="ic stat-ic"><use href="#ic-eye"/></svg>
+        <div class="stat-body">
+          <div class="stat-label">能見度</div>
+          <div class="stat-value"><span id="vVis">--</span><small> km</small></div>
+        </div>
+      </div>
+      <div class="stat glass" data-k="uv">
+        <svg class="ic stat-ic"><use href="#ic-uv"/></svg>
+        <div class="stat-body">
+          <div class="stat-label">紫外線指數</div>
+          <div class="stat-value"><span id="vUV">--</span></div>
+          <div class="stat-sub" id="vUVLevel">--</div>
+        </div>
+      </div>
+      <div class="stat glass" data-k="dew">
+        <svg class="ic stat-ic"><use href="#ic-drop"/></svg>
+        <div class="stat-body">
+          <div class="stat-label">露點溫度</div>
+          <div class="stat-value"><span id="vDew">--</span><small> °C</small></div>
+          <div class="stat-sub" id="vComfort">--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 九天天氣預報 -->
+    <section class="section">
+      <h2 class="sec-title"><span class="tick"></span>九天天氣預報 <em>9-DAY FORECAST</em></h2>
+      <div class="forecast9" id="forecast9"><!-- JS 生成 --></div>
+    </section>
+
+    <!-- 圖表區 -->
+    <section class="charts">
+      <div class="chart-card glass">
+        <h3 class="sec-title small"><span class="tick"></span>過渡二十四小時溫度趨勢 <em>TEMPERATURE</em></h3>
+        <div id="chartTemp" class="chart-box"></div>
+      </div>
+      <div class="chart-card glass">
+        <h3 class="sec-title small"><span class="tick"></span>相對濕度變化 <em>HUMIDITY</em></h3>
+        <div id="chartHum" class="chart-box"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>資料來源：<a href="https://data.gov.hk" target="_blank" rel="noopener">data.gov.hk（一閃通數據庫）</a> · 香港天文台 · 本應用程式僅供參考，實際天氣請以天文台正式發布為準。</p>
+    <p class="foot-en">HK WEATHER NEXUS · Powered by OGD Open Data · 每 10 分鐘自動更新</p>
+  </footer>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/app.js?v=2"></script>
+</body>
+</html>
